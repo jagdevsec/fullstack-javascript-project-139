@@ -40,7 +40,8 @@ const ChannelItem = ({ channel, active }) => {
       <Menu position="bottom-end" withinPortal>
         <Menu.Target>
           <ActionIcon variant={active ? "filled" : "subtle"} color="gray" size="lg" radius={0}>
-            ▾<VisuallyHidden>{t("channels.manage")}</VisuallyHidden>
+            <span aria-hidden="true">▾</span>
+            <VisuallyHidden>{t("channels.manage")}</VisuallyHidden>
           </ActionIcon>
         </Menu.Target>
         <Menu.Dropdown>
@@ -65,7 +66,7 @@ const ChannelList = ({ channels, currentChannel }) => {
       <Group justify="space-between" p="md" wrap="nowrap">
         <Text fw={700}>{t("channels.title")}</Text>
         <ActionIcon variant="outline" size="sm" onClick={() => openModal("adding")}>
-          +<VisuallyHidden>{t("channels.add")}</VisuallyHidden>
+          {t("channels.add")}
         </ActionIcon>
       </Group>
       <ScrollArea style={{ flex: 1 }} px="xs">

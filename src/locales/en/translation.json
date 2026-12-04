@@ -4,13 +4,13 @@
     "title": "Log in",
     "username": "Your nickname",
     "password": "Password",
-    "submit": "Log in",
+    "submit": "Submit",
     "noAccount": "No account?",
     "signup": "Sign up",
     "invalidCredentials": "Username or password are incorrect"
   },
   "signup": {
-    "title": "Sign up",
+    "title": "Registration",
     "username": "Username",
     "password": "Password",
     "confirmPassword": "Confirm password",
@@ -26,15 +26,15 @@
   },
   "logout": "Log out",
   "errors": {
-    "network": "Connection error",
+    "network": "Network Error",
     "unknown": "Unknown error",
     "loading": "Failed to load chat data"
   },
   "loading": "Loading...",
   "channels": {
     "title": "Channels",
-    "add": "Add channel",
-    "manage": "Channel management",
+    "add": "+",
+    "manage": "Manage channel",
     "remove": "Remove",
     "rename": "Rename",
     "name": "Channel name"
@@ -53,14 +53,14 @@
     "remove": "Remove channel",
     "confirmRemove": "Are you sure?",
     "cancel": "Cancel",
-    "submit": "Send",
-    "removeSubmit": "Remove"
+    "submit": "Submit",
+    "removeSubmit": "Confirm"
   },
   "validation": {
-    "length": "From 3 to 20 characters",
+    "length": "Must be from 3 to 20 characters",
     "unique": "Must be unique",
     "required": "Required field",
-    "passwordLength": "At least 6 characters",
+    "passwordLength": "Must be > 6 characters",
     "passwordsMatch": "Passwords must match"
   },
   "notifications": {

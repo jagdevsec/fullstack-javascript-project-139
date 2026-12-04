@@ -9,6 +9,7 @@ import NotFoundPage from "../pages/NotFoundPage.jsx";
 import SignupPage from "../pages/SignupPage.jsx";
 import routes from "../routes.js";
 import { useAuth } from "../store/auth.jsx";
+import { useNotifier } from "../notifier.jsx";
 import PrivateRoute from "./PrivateRoute.jsx";
 
 // Los estilos de Mantine se importan junto al proveedor: las pruebas montan el
@@ -39,30 +40,34 @@ const Header = () => {
   );
 };
 
-const App = () => (
-  <MantineProvider>
-    <Notifications position="bottom-right" />
-    <BrowserRouter>
-      <AppShell header={{ height: 56 }} padding="md">
-        <Header />
-        <AppShell.Main>
-          <Routes>
-            <Route
-              path={routes.root}
-              element={
-                <PrivateRoute>
-                  <ChatPage />
-                </PrivateRoute>
-              }
-            />
-            <Route path={routes.login} element={<LoginPage />} />
-            <Route path={routes.signup} element={<SignupPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </AppShell.Main>
-      </AppShell>
-    </BrowserRouter>
-  </MantineProvider>
-);
+const App = () => {
+  const notifier = useNotifier();
+
+  return (
+    <MantineProvider>
+      <Notifications position="bottom-right" store={notifier.store} />
+      <BrowserRouter>
+        <AppShell header={{ height: 56 }} padding="md">
+          <Header />
+          <AppShell.Main>
+            <Routes>
+              <Route
+                path={routes.root}
+                element={
+                  <PrivateRoute>
+                    <ChatPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route path={routes.login} element={<LoginPage />} />
+              <Route path={routes.signup} element={<SignupPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </AppShell.Main>
+        </AppShell>
+      </BrowserRouter>
+    </MantineProvider>
+  );
+};
 
 export default App;
