@@ -22,7 +22,12 @@
   },
   "loading": "Cargando...",
   "channels": {
-    "title": "Canales"
+    "title": "Canales",
+    "add": "Añadir canal",
+    "manage": "Gestión del canal",
+    "remove": "Eliminar",
+    "rename": "Renombrar",
+    "name": "Nombre del canal"
   },
   "messages": {
     "count_one": "{{count}} mensaje",
@@ -31,5 +36,18 @@
     "placeholder": "Escribe un mensaje...",
     "send": "Enviar",
     "sendError": "No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "modals": {
+    "add": "Añadir canal",
+    "rename": "Renombrar canal",
+    "remove": "Eliminar canal",
+    "confirmRemove": "¿Estás seguro?",
+    "cancel": "Cancelar",
+    "submit": "Enviar",
+    "removeSubmit": "Eliminar"
+  },
+  "validation": {
+    "length": "De 3 a 20 caracteres",
+    "unique": "El nombre debe ser único"
   }
 }

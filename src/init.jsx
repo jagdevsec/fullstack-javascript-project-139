@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import i18next from "i18next";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 
-import { addMessage } from "./cache.js";
+import { addChannel, addMessage, removeChannel, renameChannel } from "./cache.js";
 import App from "./components/App";
 import resources from "./locales/index.js";
 import { AuthProvider, createAuthStore } from "./store/auth.jsx";
@@ -30,6 +30,16 @@ const init = async (socket) => {
   // Los manejadores de eventos del socket viven aquí, fuera de React: actualizan la
   // caché de TanStack Query y la interfaz se vuelve a pintar sola.
   socket.on("newMessage", (message) => addMessage(queryClient, message));
+  socket.on("newChannel", (channel) => addChannel(queryClient, channel));
+  socket.on("renameChannel", (channel) => renameChannel(queryClient, channel));
+  // Quien estaba en el canal eliminado vuelve al canal por defecto (general).
+  socket.on("removeChannel", (payload) => {
+    removeChannel(queryClient, payload);
+    const { currentChannelId, setCurrentChannel } = uiStore.getState();
+    if (currentChannelId === payload.id) {
+      setCurrentChannel(null);
+    }
+  });
 
   return (
     <I18nextProvider i18n={i18n}>

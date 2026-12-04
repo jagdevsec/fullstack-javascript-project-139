@@ -11,7 +11,8 @@ export const request = async (method, path, { token, body } = {}) => {
   const response = await fetch(`/api/v1${path}`, {
     method,
     headers: {
-      "Content-Type": "application/json",
+      // Fastify rechaza un Content-Type JSON sin cuerpo (p. ej. en DELETE).
+      ...(body ? { "Content-Type": "application/json" } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
@@ -32,3 +33,11 @@ export const fetchMessages = (token) => request("GET", "/messages", { token });
 
 export const postMessage = (token, message) =>
   request("POST", "/messages", { token, body: message });
+
+export const postChannel = (token, channel) =>
+  request("POST", "/channels", { token, body: channel });
+
+export const patchChannel = (token, id, channel) =>
+  request("PATCH", `/channels/${id}`, { token, body: channel });
+
+export const deleteChannel = (token, id) => request("DELETE", `/channels/${id}`, { token });

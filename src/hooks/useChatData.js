@@ -1,8 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-import { fetchChannels, fetchMessages, postMessage } from "../api.js";
-import { addMessage, queryKeys } from "../cache.js";
+import {
+  deleteChannel,
+  fetchChannels,
+  fetchMessages,
+  patchChannel,
+  postChannel,
+  postMessage,
+} from "../api.js";
+import { addChannel, addMessage, queryKeys, removeChannel, renameChannel } from "../cache.js";
 import { useAuth } from "../store/auth.jsx";
 import { useUi } from "../store/ui.jsx";
 
@@ -56,5 +63,48 @@ export const useSendMessage = () => {
     mutationFn: ({ body, channelId }) => postMessage(token, { body, channelId, username }),
     // El socket también avisará del mensaje; añadirlo aquí evita esperar al evento.
     onSuccess: (message) => addMessage(queryClient, message),
+  });
+};
+
+export const useAddChannel = () => {
+  const queryClient = useQueryClient();
+  const token = useAuth((state) => state.token);
+  const setCurrentChannel = useUi((state) => state.setCurrentChannel);
+
+  return useMutation({
+    mutationFn: (name) => postChannel(token, { name }),
+    // Quien crea el canal pasa directamente a él.
+    onSuccess: (channel) => {
+      addChannel(queryClient, channel);
+      setCurrentChannel(channel.id);
+    },
+  });
+};
+
+export const useRenameChannel = () => {
+  const queryClient = useQueryClient();
+  const token = useAuth((state) => state.token);
+
+  return useMutation({
+    mutationFn: ({ id, name }) => patchChannel(token, id, { name }),
+    onSuccess: (channel) => renameChannel(queryClient, channel),
+  });
+};
+
+export const useRemoveChannel = () => {
+  const queryClient = useQueryClient();
+  const token = useAuth((state) => state.token);
+
+  const currentChannelId = useUi((state) => state.currentChannelId);
+  const setCurrentChannel = useUi((state) => state.setCurrentChannel);
+
+  return useMutation({
+    mutationFn: (id) => deleteChannel(token, id),
+    onSuccess: (_data, id) => {
+      removeChannel(queryClient, { id });
+      if (currentChannelId === id) {
+        setCurrentChannel(null);
+      }
+    },
   });
 };
