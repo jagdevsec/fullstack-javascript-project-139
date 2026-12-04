@@ -1,6 +1,6 @@
 import {
   ActionIcon,
-  Box,
+  Stack,
   Group,
   Menu,
   NavLink,
@@ -21,12 +21,12 @@ const ChannelItem = ({ channel, active }) => {
     <NavLink
       component="button"
       type="button"
-      label={`# ${channel.name}`}
+      label={<Text inherit truncate="end">{`# ${channel.name}`}</Text>}
       active={active}
       variant="filled"
       onClick={() => setCurrentChannel(channel.id)}
-      styles={{ label: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }}
-      style={{ flex: 1, minWidth: 0 }}
+      flex={1}
+      miw={0}
     />
   );
 
@@ -62,14 +62,14 @@ const ChannelList = ({ channels, currentChannel }) => {
   const openModal = useUi((state) => state.openModal);
 
   return (
-    <Box h="100%" display="flex" style={{ flexDirection: "column" }}>
+    <Stack h="100%" gap={0}>
       <Group justify="space-between" p="md" wrap="nowrap">
         <Text fw={700}>{t("channels.title")}</Text>
         <ActionIcon variant="outline" size="sm" onClick={() => openModal("adding")}>
           {t("channels.add")}
         </ActionIcon>
       </Group>
-      <ScrollArea style={{ flex: 1 }} px="xs">
+      <ScrollArea flex={1} mih={0} px="xs" scrollbars="y">
         {channels.map((channel) => (
           <ChannelItem
             key={channel.id}
@@ -78,7 +78,7 @@ const ChannelList = ({ channels, currentChannel }) => {
           />
         ))}
       </ScrollArea>
-    </Box>
+    </Stack>
   );
 };
 

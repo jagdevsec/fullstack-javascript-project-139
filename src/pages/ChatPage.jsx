@@ -1,4 +1,4 @@
-import { Alert, Center, Grid, Loader, Paper } from "@mantine/core";
+import { Alert, Box, Center, Flex, Loader, Paper } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 
 import ChannelList from "../components/chat/ChannelList.jsx";
@@ -34,14 +34,14 @@ const ChatPage = () => {
 
   return (
     <Paper withBorder radius="md" h="calc(100vh - 56px - 2 * var(--mantine-spacing-md))">
-      <Grid gutter={0} h="100%" styles={{ inner: { height: "100%" } }}>
-        <Grid.Col span={{ base: 4, md: 3 }} h="100%" bg="gray.0">
+      <Flex h="100%">
+        <Box w={{ base: "33%", md: "25%" }} h="100%" bg="gray.0">
           <ChannelList channels={channelsQuery.data} currentChannel={currentChannel} />
-        </Grid.Col>
-        <Grid.Col span={{ base: 8, md: 9 }} h="100%">
+        </Box>
+        <Box flex={1} miw={0} h="100%">
           <Messages channel={currentChannel} messages={channelMessages} />
-        </Grid.Col>
-      </Grid>
+        </Box>
+      </Flex>
       <ChannelModals />
     </Paper>
   );
