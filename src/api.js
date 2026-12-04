@@ -25,3 +25,7 @@ export const request = async (method, path, { token, body } = {}) => {
 };
 
 export const logIn = (credentials) => request("POST", "/login", { body: credentials });
+
+export const fetchChannels = (token) => request("GET", "/channels", { token });
+
+export const fetchMessages = (token) => request("GET", "/messages", { token });

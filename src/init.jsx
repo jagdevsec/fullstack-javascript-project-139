@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import debug from "debug";
 import i18next from "i18next";
 import { I18nextProvider, initReactI18next } from "react-i18next";
@@ -5,6 +6,7 @@ import { I18nextProvider, initReactI18next } from "react-i18next";
 import App from "./components/App";
 import resources from "./locales/index.js";
 import { AuthProvider, createAuthStore } from "./store/auth.jsx";
+import { UiProvider, createUiStore } from "./store/ui.jsx";
 
 const logSocket = debug("chat:socket");
 
@@ -23,12 +25,22 @@ const init = async (socket) => {
   socket.on("newMessage", logSocket);
 
   const authStore = createAuthStore();
+  const uiStore = createUiStore();
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false, refetchOnWindowFocus: false },
+    },
+  });
 
   return (
     <I18nextProvider i18n={i18n}>
-      <AuthProvider store={authStore}>
-        <App />
-      </AuthProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider store={authStore}>
+          <UiProvider store={uiStore}>
+            <App />
+          </UiProvider>
+        </AuthProvider>
+      </QueryClientProvider>
     </I18nextProvider>
   );
 };
