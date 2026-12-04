@@ -29,3 +29,6 @@ export const logIn = (credentials) => request("POST", "/login", { body: credenti
 export const fetchChannels = (token) => request("GET", "/channels", { token });
 
 export const fetchMessages = (token) => request("GET", "/messages", { token });
+
+export const postMessage = (token, message) =>
+  request("POST", "/messages", { token, body: message });

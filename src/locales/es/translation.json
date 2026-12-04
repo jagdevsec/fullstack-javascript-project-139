@@ -29,6 +29,7 @@
     "count_other": "{{count}} mensajes",
     "new": "Nuevo mensaje",
     "placeholder": "Escribe un mensaje...",
-    "send": "Enviar"
+    "send": "Enviar",
+    "sendError": "No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo."
   }
 }
