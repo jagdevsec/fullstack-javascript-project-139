@@ -33,7 +33,7 @@
   "loading": "Cargando...",
   "channels": {
     "title": "Canales",
-    "add": "Añadir canal",
+    "add": "+",
     "manage": "Gestión del canal",
     "remove": "Eliminar",
     "rename": "Renombrar",
@@ -54,7 +54,7 @@
     "confirmRemove": "¿Estás seguro?",
     "cancel": "Cancelar",
     "submit": "Enviar",
-    "removeSubmit": "Eliminar"
+    "removeSubmit": "Confirmar"
   },
   "validation": {
     "length": "De 3 a 20 caracteres",

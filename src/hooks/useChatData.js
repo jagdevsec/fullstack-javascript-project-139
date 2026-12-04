@@ -11,7 +11,7 @@ import {
   postMessage,
 } from "../api.js";
 import { addChannel, addMessage, queryKeys, removeChannel, renameChannel } from "../cache.js";
-import { notifySuccess } from "../notify.js";
+import { useNotifier } from "../notifier.jsx";
 import { cleanText } from "../profanity.js";
 import { useAuth } from "../store/auth.jsx";
 import { useUi } from "../store/ui.jsx";
@@ -72,6 +72,7 @@ export const useSendMessage = () => {
 
 export const useAddChannel = () => {
   const { t } = useTranslation();
+  const notifier = useNotifier();
   const queryClient = useQueryClient();
   const token = useAuth((state) => state.token);
   const setCurrentChannel = useUi((state) => state.setCurrentChannel);
@@ -82,13 +83,14 @@ export const useAddChannel = () => {
     onSuccess: (channel) => {
       addChannel(queryClient, channel);
       setCurrentChannel(channel.id);
-      notifySuccess(t("notifications.channelCreated"));
+      notifier.success(t("notifications.channelCreated"));
     },
   });
 };
 
 export const useRenameChannel = () => {
   const { t } = useTranslation();
+  const notifier = useNotifier();
   const queryClient = useQueryClient();
   const token = useAuth((state) => state.token);
 
@@ -96,13 +98,14 @@ export const useRenameChannel = () => {
     mutationFn: ({ id, name }) => patchChannel(token, id, { name: cleanText(name) }),
     onSuccess: (channel) => {
       renameChannel(queryClient, channel);
-      notifySuccess(t("notifications.channelRenamed"));
+      notifier.success(t("notifications.channelRenamed"));
     },
   });
 };
 
 export const useRemoveChannel = () => {
   const { t } = useTranslation();
+  const notifier = useNotifier();
   const queryClient = useQueryClient();
   const token = useAuth((state) => state.token);
 
@@ -116,7 +119,7 @@ export const useRemoveChannel = () => {
       if (currentChannelId === id) {
         setCurrentChannel(null);
       }
-      notifySuccess(t("notifications.channelRemoved"));
+      notifier.success(t("notifications.channelRemoved"));
     },
   });
 };

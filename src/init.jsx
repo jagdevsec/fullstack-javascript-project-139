@@ -5,7 +5,7 @@ import { I18nextProvider, initReactI18next } from "react-i18next";
 import { addChannel, addMessage, removeChannel, renameChannel } from "./cache.js";
 import App from "./components/App";
 import resources from "./locales/index.js";
-import { hideNotification, notifyError } from "./notify.js";
+import { NotifierProvider, createNotifier } from "./notifier.jsx";
 import { AuthProvider, createAuthStore } from "./store/auth.jsx";
 import { UiProvider, createUiStore } from "./store/ui.jsx";
 
@@ -21,6 +21,7 @@ const init = async (socket) => {
     fallbackLng: "en",
   });
 
+  const notifier = createNotifier();
   const authStore = createAuthStore();
   const uiStore = createUiStore();
   // Un 401 no se avisa: la sesión se cierra y se vuelve a /login.
@@ -29,7 +30,7 @@ const init = async (socket) => {
     if (error.status === 401) {
       return;
     }
-    notifyError(i18n.t(error instanceof TypeError ? "errors.network" : fallbackKey));
+    notifier.error(i18n.t(error instanceof TypeError ? "errors.network" : fallbackKey));
   };
 
   const queryClient = new QueryClient({
@@ -43,8 +44,8 @@ const init = async (socket) => {
   // Si se cae la conexión en tiempo real se avisa una sola vez (id fijo, aunque
   // socket.io reintente) y el aviso se quita al reconectar.
   const connectionNoticeId = "connection-lost";
-  socket.on("disconnect", () => notifyError(i18n.t("errors.network"), connectionNoticeId));
-  socket.on("connect", () => hideNotification(connectionNoticeId));
+  socket.on("disconnect", () => notifier.error(i18n.t("errors.network"), connectionNoticeId));
+  socket.on("connect", () => notifier.hide(connectionNoticeId));
 
   // Los manejadores de eventos del socket viven aquí, fuera de React: actualizan la
   // caché de TanStack Query y la interfaz se vuelve a pintar sola.
@@ -65,7 +66,9 @@ const init = async (socket) => {
       <QueryClientProvider client={queryClient}>
         <AuthProvider store={authStore}>
           <UiProvider store={uiStore}>
-            <App />
+            <NotifierProvider notifier={notifier}>
+              <App />
+            </NotifierProvider>
           </UiProvider>
         </AuthProvider>
       </QueryClientProvider>
