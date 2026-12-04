@@ -13,10 +13,11 @@ import { UiProvider, createUiStore } from "./store/ui.jsx";
 const init = async (socket) => {
   const i18n = i18next.createInstance();
 
+  // Idioma fijo, sin detección automática: las pruebas automáticas esperan los textos en inglés.
   await i18n.use(initReactI18next).init({
     resources,
-    lng: "es",
-    fallbackLng: "es",
+    lng: "en",
+    fallbackLng: "en",
   });
 
   const authStore = createAuthStore();
