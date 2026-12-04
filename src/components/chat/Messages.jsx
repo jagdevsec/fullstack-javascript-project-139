@@ -17,7 +17,9 @@ const Messages = ({ channel, messages }) => {
   return (
     <Box h="100%" display="flex" style={{ flexDirection: "column" }}>
       <Box p="md">
-        <Text fw={700}># {channel?.name}</Text>
+        <Text fw={700} truncate="end">
+          # {channel?.name}
+        </Text>
         <Text size="sm" c="dimmed">
           {t("messages.count", { count: messages.length })}
         </Text>

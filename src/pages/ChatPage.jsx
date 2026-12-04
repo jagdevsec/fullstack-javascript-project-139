@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import ChannelList from "../components/chat/ChannelList.jsx";
 import Messages from "../components/chat/Messages.jsx";
+import ChannelModals from "../components/modals/ChannelModals.jsx";
 import { useChannels, useCurrentChannel, useMessages } from "../hooks/useChatData.js";
 
 const ChatPage = () => {
@@ -41,6 +42,7 @@ const ChatPage = () => {
           <Messages channel={currentChannel} messages={channelMessages} />
         </Grid.Col>
       </Grid>
+      <ChannelModals />
     </Paper>
   );
 };
