@@ -12,6 +12,7 @@ import {
 } from "../api.js";
 import { addChannel, addMessage, queryKeys, removeChannel, renameChannel } from "../cache.js";
 import { notifySuccess } from "../notify.js";
+import { cleanText } from "../profanity.js";
 import { useAuth } from "../store/auth.jsx";
 import { useUi } from "../store/ui.jsx";
 
@@ -62,7 +63,8 @@ export const useSendMessage = () => {
   const username = useAuth((state) => state.username);
 
   return useMutation({
-    mutationFn: ({ body, channelId }) => postMessage(token, { body, channelId, username }),
+    mutationFn: ({ body, channelId }) =>
+      postMessage(token, { body: cleanText(body), channelId, username }),
     // El socket también avisará del mensaje; añadirlo aquí evita esperar al evento.
     onSuccess: (message) => addMessage(queryClient, message),
   });
@@ -75,7 +77,7 @@ export const useAddChannel = () => {
   const setCurrentChannel = useUi((state) => state.setCurrentChannel);
 
   return useMutation({
-    mutationFn: (name) => postChannel(token, { name }),
+    mutationFn: (name) => postChannel(token, { name: cleanText(name) }),
     // Quien crea el canal pasa directamente a él.
     onSuccess: (channel) => {
       addChannel(queryClient, channel);
@@ -91,7 +93,7 @@ export const useRenameChannel = () => {
   const token = useAuth((state) => state.token);
 
   return useMutation({
-    mutationFn: ({ id, name }) => patchChannel(token, id, { name }),
+    mutationFn: ({ id, name }) => patchChannel(token, id, { name: cleanText(name) }),
     onSuccess: (channel) => {
       renameChannel(queryClient, channel);
       notifySuccess(t("notifications.channelRenamed"));
