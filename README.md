@@ -10,7 +10,7 @@ Así debería funcionar: https://files.hexlet.app/a/t5ihxq
 
 ## Demo
 
-Aplicación desplegada: _pendiente del despliegue en Render_
+Aplicación desplegada: [https://fullstack-javascript-project-139-l261.onrender.com](https://fullstack-javascript-project-139-l261.onrender.com)
 
 ## Stack
 
