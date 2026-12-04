@@ -1,8 +1,5 @@
 {
   "appName": "Hexlet Chat",
-  "chat": {
-    "title": "Canales"
-  },
   "login": {
     "title": "Iniciar sesión",
     "username": "Tu nombre de usuario",
@@ -20,6 +17,18 @@
   "logout": "Cerrar sesión",
   "errors": {
     "network": "Error de conexión",
-    "unknown": "Error desconocido"
+    "unknown": "Error desconocido",
+    "loading": "No se pudieron cargar los datos del chat"
+  },
+  "loading": "Cargando...",
+  "channels": {
+    "title": "Canales"
+  },
+  "messages": {
+    "count_one": "{{count}} mensaje",
+    "count_other": "{{count}} mensajes",
+    "new": "Nuevo mensaje",
+    "placeholder": "Escribe un mensaje...",
+    "send": "Enviar"
   }
 }
