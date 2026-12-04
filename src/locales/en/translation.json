@@ -1,0 +1,66 @@
+{
+  "appName": "Hexlet Chat",
+  "login": {
+    "title": "Log in",
+    "username": "Your nickname",
+    "password": "Password",
+    "submit": "Log in",
+    "noAccount": "No account?",
+    "signup": "Sign up",
+    "invalidCredentials": "Username or password are incorrect"
+  },
+  "signup": {
+    "title": "Sign up",
+    "username": "Username",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "submit": "Sign up",
+    "hasAccount": "Already have an account?",
+    "login": "Log in",
+    "userExists": "Username already taken"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "But you can go to",
+    "link": "the main page"
+  },
+  "logout": "Log out",
+  "errors": {
+    "network": "Connection error",
+    "unknown": "Unknown error",
+    "loading": "Failed to load chat data"
+  },
+  "loading": "Loading...",
+  "channels": {
+    "title": "Channels",
+    "add": "Add channel",
+    "manage": "Channel management",
+    "remove": "Remove",
+    "rename": "Rename",
+    "name": "Channel name"
+  },
+  "messages": {
+    "count_one": "{{count}} message",
+    "count_other": "{{count}} messages",
+    "new": "New message",
+    "placeholder": "Enter a message...",
+    "send": "Send",
+    "sendError": "Message was not sent. Check your connection and try again."
+  },
+  "modals": {
+    "add": "Add channel",
+    "rename": "Rename channel",
+    "remove": "Remove channel",
+    "confirmRemove": "Are you sure?",
+    "cancel": "Cancel",
+    "submit": "Send",
+    "removeSubmit": "Remove"
+  },
+  "validation": {
+    "length": "From 3 to 20 characters",
+    "unique": "Must be unique",
+    "required": "Required field",
+    "passwordLength": "At least 6 characters",
+    "passwordsMatch": "Passwords must match"
+  }
+}
