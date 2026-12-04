@@ -43,6 +43,10 @@ make lint      # oxlint + oxfmt
 
 Vite redirige `/api` y `/socket.io` al servidor del puerto 5001.
 
+### Seguimiento de errores
+
+Los errores se envían a [Sentry](https://sentry.io/) (o a Bugsink, compatible con el mismo SDK) si se define `VITE_SENTRY_DSN` al compilar; ver `.env.example`. Sin esa variable el colector no se activa.
+
 ---
 
 <details>
