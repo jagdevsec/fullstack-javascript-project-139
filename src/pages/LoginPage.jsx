@@ -1,4 +1,5 @@
 import {
+  Alert,
   Anchor,
   Button,
   Card,
@@ -10,13 +11,32 @@ import {
   Title,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
+import { logIn as requestLogIn } from "../api.js";
 import routes from "../routes.js";
+import { useAuth } from "../store/auth.jsx";
+
+const getErrorKey = (error) => {
+  if (error.status === 401) {
+    return "login.invalidCredentials";
+  }
+  if (error instanceof TypeError) {
+    return "errors.network";
+  }
+
+  return "errors.unknown";
+};
 
 const LoginPage = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const logIn = useAuth((state) => state.logIn);
+  const [error, setError] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+
   const form = useForm({
     mode: "uncontrolled",
     initialValues: {
@@ -25,8 +45,20 @@ const LoginPage = () => {
     },
   });
 
-  // El envío al servidor se implementa en el siguiente paso.
-  const handleSubmit = () => {};
+  const handleSubmit = async (values) => {
+    setError(null);
+    setSubmitting(true);
+    try {
+      const data = await requestLogIn(values);
+      logIn(data);
+      navigate(routes.root, { replace: true });
+    } catch (err) {
+      setError(getErrorKey(err));
+      setSubmitting(false);
+    }
+  };
+
+  const invalid = error === "login.invalidCredentials";
 
   return (
     <Center mih="70vh">
@@ -40,6 +72,7 @@ const LoginPage = () => {
               label={t("login.username")}
               autoComplete="username"
               required
+              error={invalid}
               key={form.key("username")}
               {...form.getInputProps("username")}
             />
@@ -47,10 +80,16 @@ const LoginPage = () => {
               label={t("login.password")}
               autoComplete="current-password"
               required
+              error={invalid}
               key={form.key("password")}
               {...form.getInputProps("password")}
             />
-            <Button type="submit" fullWidth>
+            {error && (
+              <Alert color="red" variant="light" role="alert">
+                {t(error)}
+              </Alert>
+            )}
+            <Button type="submit" fullWidth loading={submitting}>
               {t("login.submit")}
             </Button>
             <Text size="sm" ta="center">

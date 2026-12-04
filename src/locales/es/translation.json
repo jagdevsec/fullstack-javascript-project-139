@@ -9,11 +9,17 @@
     "password": "Contraseña",
     "submit": "Iniciar sesión",
     "noAccount": "¿No tienes cuenta?",
-    "signup": "Regístrate"
+    "signup": "Regístrate",
+    "invalidCredentials": "Nombre de usuario o contraseña incorrectos"
   },
   "notFound": {
     "title": "Página no encontrada",
     "text": "Pero puedes ir a",
     "link": "la página principal"
+  },
+  "logout": "Cerrar sesión",
+  "errors": {
+    "network": "Error de conexión",
+    "unknown": "Error desconocido"
   }
 }
