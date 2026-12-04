@@ -20,6 +20,7 @@
     "@mantine/form": "^9.8.2",
     "@mantine/hooks": "^9.8.2",
     "@mantine/notifications": "^9.8.2",
+    "@sentry/react": "^11.23.0",
     "@tanstack/react-query": "^5.108.4",
     "debug": "^4.4.3",
     "i18next": "^26.7.2",
