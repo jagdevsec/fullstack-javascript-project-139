@@ -1,14 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-import { fetchChannels, fetchMessages } from "../api.js";
+import { fetchChannels, fetchMessages, postMessage } from "../api.js";
+import { addMessage, queryKeys } from "../cache.js";
 import { useAuth } from "../store/auth.jsx";
 import { useUi } from "../store/ui.jsx";
-
-export const queryKeys = {
-  channels: ["channels"],
-  messages: ["messages"],
-};
 
 // Si el servidor ya no acepta el token, se cierra la sesión y PrivateRoute lleva a /login.
 const useLogOutOnUnauthorized = (error) => {
@@ -49,4 +45,16 @@ export const useCurrentChannel = (channels = []) => {
   const currentChannelId = useUi((state) => state.currentChannelId);
 
   return channels.find(({ id }) => id === currentChannelId) ?? channels[0] ?? null;
+};
+
+export const useSendMessage = () => {
+  const queryClient = useQueryClient();
+  const token = useAuth((state) => state.token);
+  const username = useAuth((state) => state.username);
+
+  return useMutation({
+    mutationFn: ({ body, channelId }) => postMessage(token, { body, channelId, username }),
+    // El socket también avisará del mensaje; añadirlo aquí evita esperar al evento.
+    onSuccess: (message) => addMessage(queryClient, message),
+  });
 };

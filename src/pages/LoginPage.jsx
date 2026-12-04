@@ -72,17 +72,17 @@ const LoginPage = () => {
               label={t("login.username")}
               autoComplete="username"
               required
-              error={invalid}
               key={form.key("username")}
               {...form.getInputProps("username")}
+              error={invalid}
             />
             <PasswordInput
               label={t("login.password")}
               autoComplete="current-password"
               required
-              error={invalid}
               key={form.key("password")}
               {...form.getInputProps("password")}
+              error={invalid}
             />
             {error && (
               <Alert color="red" variant="light" role="alert">
