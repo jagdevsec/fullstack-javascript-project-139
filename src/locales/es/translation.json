@@ -9,6 +9,16 @@
     "signup": "Regístrate",
     "invalidCredentials": "Nombre de usuario o contraseña incorrectos"
   },
+  "signup": {
+    "title": "Registro",
+    "username": "Nombre de usuario",
+    "password": "Contraseña",
+    "confirmPassword": "Confirma la contraseña",
+    "submit": "Registrarse",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "login": "Inicia sesión",
+    "userExists": "Este usuario ya existe"
+  },
   "notFound": {
     "title": "Página no encontrada",
     "text": "Pero puedes ir a",
@@ -48,6 +58,9 @@
   },
   "validation": {
     "length": "De 3 a 20 caracteres",
-    "unique": "El nombre debe ser único"
+    "unique": "El nombre debe ser único",
+    "required": "Campo obligatorio",
+    "passwordLength": "Mínimo 6 caracteres",
+    "passwordsMatch": "Las contraseñas deben coincidir"
   }
 }
