@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 import {
   deleteChannel,
@@ -10,6 +11,7 @@ import {
   postMessage,
 } from "../api.js";
 import { addChannel, addMessage, queryKeys, removeChannel, renameChannel } from "../cache.js";
+import { notifySuccess } from "../notify.js";
 import { useAuth } from "../store/auth.jsx";
 import { useUi } from "../store/ui.jsx";
 
@@ -67,6 +69,7 @@ export const useSendMessage = () => {
 };
 
 export const useAddChannel = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const token = useAuth((state) => state.token);
   const setCurrentChannel = useUi((state) => state.setCurrentChannel);
@@ -77,21 +80,27 @@ export const useAddChannel = () => {
     onSuccess: (channel) => {
       addChannel(queryClient, channel);
       setCurrentChannel(channel.id);
+      notifySuccess(t("notifications.channelCreated"));
     },
   });
 };
 
 export const useRenameChannel = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const token = useAuth((state) => state.token);
 
   return useMutation({
     mutationFn: ({ id, name }) => patchChannel(token, id, { name }),
-    onSuccess: (channel) => renameChannel(queryClient, channel),
+    onSuccess: (channel) => {
+      renameChannel(queryClient, channel);
+      notifySuccess(t("notifications.channelRenamed"));
+    },
   });
 };
 
 export const useRemoveChannel = () => {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const token = useAuth((state) => state.token);
 
@@ -105,6 +114,7 @@ export const useRemoveChannel = () => {
       if (currentChannelId === id) {
         setCurrentChannel(null);
       }
+      notifySuccess(t("notifications.channelRemoved"));
     },
   });
 };

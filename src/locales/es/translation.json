@@ -62,5 +62,10 @@
     "required": "Campo obligatorio",
     "passwordLength": "Mínimo 6 caracteres",
     "passwordsMatch": "Las contraseñas deben coincidir"
+  },
+  "notifications": {
+    "channelCreated": "Canal creado",
+    "channelRenamed": "Canal renombrado",
+    "channelRemoved": "Canal eliminado"
   }
 }

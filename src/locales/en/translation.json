@@ -62,5 +62,10 @@
     "required": "Required field",
     "passwordLength": "At least 6 characters",
     "passwordsMatch": "Passwords must match"
+  },
+  "notifications": {
+    "channelCreated": "Channel created",
+    "channelRenamed": "Channel renamed",
+    "channelRemoved": "Channel removed"
   }
 }
