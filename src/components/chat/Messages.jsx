@@ -15,7 +15,7 @@ const Messages = ({ channel, messages }) => {
   }, [messages.length, channel?.id]);
 
   return (
-    <Box h="100%" display="flex" style={{ flexDirection: "column" }}>
+    <Stack h="100%" gap={0}>
       <Box p="md">
         <Text fw={700} truncate="end">
           # {channel?.name}
@@ -25,10 +25,10 @@ const Messages = ({ channel, messages }) => {
         </Text>
       </Box>
       <Divider />
-      <ScrollArea style={{ flex: 1 }} p="md" viewportRef={viewportRef}>
+      <ScrollArea flex={1} mih={0} p="md" scrollbars="y" viewportRef={viewportRef}>
         <Stack gap="xs">
           {messages.map(({ id, username, body }) => (
-            <Text key={id} style={{ wordBreak: "break-word" }}>
+            <Text key={id}>
               <b>{username}</b>: {body}
             </Text>
           ))}
@@ -37,7 +37,7 @@ const Messages = ({ channel, messages }) => {
       <Box p="md">
         <MessageForm channelId={channel?.id} />
       </Box>
-    </Box>
+    </Stack>
   );
 };
 
