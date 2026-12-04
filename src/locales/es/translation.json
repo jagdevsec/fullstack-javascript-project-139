@@ -1,1 +1,19 @@
-{}
+{
+  "appName": "Hexlet Chat",
+  "chat": {
+    "title": "Canales"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "username": "Tu nombre de usuario",
+    "password": "Contraseña",
+    "submit": "Iniciar sesión",
+    "noAccount": "¿No tienes cuenta?",
+    "signup": "Regístrate"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Pero puedes ir a",
+    "link": "la página principal"
+  }
+}
