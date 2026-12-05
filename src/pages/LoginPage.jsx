@@ -10,7 +10,7 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
-import { useForm } from "@mantine/form";
+import { isNotEmpty, useForm } from "@mantine/form";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
@@ -43,6 +43,11 @@ const LoginPage = () => {
       username: "",
       password: "",
     },
+    // Sin `required`: Mantine añadiría un asterisco a la etiqueta ("Password *").
+    validate: {
+      username: isNotEmpty(t("validation.required")),
+      password: isNotEmpty(t("validation.required")),
+    },
   });
 
   const handleSubmit = async (values) => {
@@ -71,18 +76,16 @@ const LoginPage = () => {
             <TextInput
               label={t("login.username")}
               autoComplete="username"
-              required
               key={form.key("username")}
               {...form.getInputProps("username")}
-              error={invalid}
+              error={form.errors.username ?? invalid}
             />
             <PasswordInput
               label={t("login.password")}
               autoComplete="current-password"
-              required
               key={form.key("password")}
               {...form.getInputProps("password")}
-              error={invalid}
+              error={form.errors.password ?? invalid}
             />
             {error && (
               <Alert color="red" variant="light" role="alert">
