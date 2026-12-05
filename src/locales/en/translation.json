@@ -14,7 +14,7 @@
     "username": "Username",
     "password": "Password",
     "confirmPassword": "Confirm password",
-    "submit": "Sign up",
+    "submit": "Submit",
     "hasAccount": "Already have an account?",
     "login": "Log in",
     "userExists": "Username already taken"

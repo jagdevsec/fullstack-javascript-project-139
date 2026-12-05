@@ -21,7 +21,17 @@ const ChannelItem = ({ channel, active }) => {
     <NavLink
       component="button"
       type="button"
-      label={<Text inherit truncate="end">{`# ${channel.name}`}</Text>}
+      // El "#" va en su propio elemento, sin espacio literal: así el texto "# nombre"
+      // solo aparece una vez en pantalla (en la cabecera del canal abierto).
+      aria-label={`# ${channel.name}`}
+      label={
+        <Text inherit truncate="end">
+          <Text span inherit mr={4}>
+            #
+          </Text>
+          {channel.name}
+        </Text>
+      }
       active={active}
       variant="filled"
       onClick={() => setCurrentChannel(channel.id)}
